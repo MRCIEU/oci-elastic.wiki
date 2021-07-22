@@ -10,6 +10,12 @@ curl -XPUT 'http://192.168.0.18:9200/_snapshot/igd' -H 'Content-Type: applicatio
 }'
 ```
 
+### Check it
+
+```
+curl -XGET 'http://192.168.0.18:9200/_snapshot/igd?pretty'
+```
+
 ### Create snapshot (can specify indexes)
 
 ```
