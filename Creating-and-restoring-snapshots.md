@@ -10,7 +10,7 @@ curl -XPUT 'http://192.168.0.18:9200/_snapshot/igd' -H 'Content-Type: applicatio
 }'
 ```
 
-### Create snapshot (specify indexes)
+### Create snapshot (can specify indexes)
 
 ```
 curl -XPUT '192.168.0.18:9200/_snapshot/igd/ukb-a?pretty' -H 'Content-Type: application/json' -d' {
