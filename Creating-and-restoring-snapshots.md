@@ -30,8 +30,8 @@ curl -XPUT '192.168.0.18:9200/_snapshot/igd/22-07-21?pretty' -H 'Content-Type: a
 Check progress
 
 ```
-curl -XGET '192.168.0.18:9200/_snapshot/igd/ukb-a/_status?pretty'
-curl -XGET '192.168.0.18:9200/_snapshot/igd/ukb-a?pretty'
+curl -XGET '192.168.0.18:9200/_snapshot/igd/22-07-21/_status?pretty'
+curl -XGET '192.168.0.18:9200/_snapshot/igd/22-07-21?pretty'
 ```
 
 ### Restore 
@@ -39,12 +39,12 @@ curl -XGET '192.168.0.18:9200/_snapshot/igd/ukb-a?pretty'
 
 single
 ```
-curl -XPOST '192.168.0.18:9200/_snapshot/igd/ukb-a/_restore?pretty'
+curl -XPOST '192.168.0.18:9200/_snapshot/igd/22-07-21/_restore?pretty'
 ```
 
 with new index name
 ```
-curl -XPOST '192.168.0.18:9200/_snapshot/igd/ukb-a/_restore?pretty' -H 'Content-Type: application/json' -d' {"rename_pattern": "(.+)","rename_replacement": "$1_v2"}'
+curl -XPOST '192.168.0.18:9200/_snapshot/igd/22-07-21/_restore?pretty' -H 'Content-Type: application/json' -d' {"rename_pattern": "(.+)","rename_replacement": "$1_v2"}'
 ```
  
 loop
@@ -55,5 +55,5 @@ for i in {1..40}; do echo $i; curl -XPOST '192.168.0.18:9200/_snapshot/igd/'eqtl
 ### Delete or stop a snapshot
 
 ```
-curl -XDELETE '192.168.0.18:9200/_snapshot/igd/ukb-a'
+curl -XDELETE '192.168.0.18:9200/_snapshot/igd/22-07-21'
 ```
