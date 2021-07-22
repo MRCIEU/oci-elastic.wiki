@@ -16,6 +16,11 @@ curl -XPUT 'http://192.168.0.18:9200/_snapshot/igd' -H 'Content-Type: applicatio
 curl -XGET 'http://192.168.0.18:9200/_snapshot/igd?pretty'
 ```
 
+### Delete or stop a snapshot
+
+```
+curl -XDELETE '192.168.0.18/_snapshot/igd/ukb-a'
+```
 ### Create snapshot (can specify indexes)
 
 ```
