@@ -1,3 +1,3 @@
-Issues
+[Issues](https://github.com/MRCIEU/oci-elastic/wiki/Issues)
 
-Snapshots
+[Snapshots](https://github.com/MRCIEU/oci-elastic/wiki/Creating-and-restoring-snapshots)
