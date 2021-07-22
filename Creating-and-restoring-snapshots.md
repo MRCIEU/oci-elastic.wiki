@@ -1,5 +1,6 @@
 ### Register snapshot
 
+```
 curl -XPUT 'http://192.168.0.18:9200/_snapshot/igd' -H 'Content-Type: application/json' -d '{
     "type": "fs",
     "settings": {
@@ -7,6 +8,7 @@ curl -XPUT 'http://192.168.0.18:9200/_snapshot/igd' -H 'Content-Type: applicatio
         "compress": true
     }
 }'
+```
 
 ### Create snapshot (specify indexes)
 
