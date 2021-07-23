@@ -20,7 +20,7 @@ curl -XGET 'http://192.168.0.18:9200/_snapshot/igd?pretty'
 ### Create snapshot 
 
 ```
-curl -XPUT '192.168.0.18:9200/_snapshot/igd/22-07-21?pretty' -H 'Content-Type: application/json' -d' '{
+curl -XPUT '192.168.0.18:9200/_snapshot/igd/22-07-21?pretty' -H 'Content-Type: application/json' -d '{
     "indices": "bbj*,ebi*,eqtl*,finn*,ieu*,met*,prot*,ubm*,ukb*,", 
     "ignore_unavailable":true,
     "include_global_state": false
