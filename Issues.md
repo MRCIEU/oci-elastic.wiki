@@ -17,7 +17,11 @@ service elasticsearch restart
 
 #### Lost FSS mount 
 
-Login to the node with the lost mount and remount (note the address for the fss is 192.168.0.99)
+May notice this when running snapshots, and some shards fail with error:
+
+`can not access /mnt/myfsspaths/fs1/path1/indices`  or similar:
+
+To remount, login to the node with the lost mount and remount (note the address for the fss is `192.168.0.99`)
 
 ```
 sudo mount 192.168.0.99:/myfsspaths/fs1/path1/ /mnt/myfsspaths/fs1/path1/
