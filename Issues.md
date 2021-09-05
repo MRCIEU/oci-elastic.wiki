@@ -1,4 +1,4 @@
-#### Heap dumps filling up disk
+### Heap dumps filling up disk
 
 Check the nodes
 
@@ -15,7 +15,7 @@ sudo rm /var/lib/elasticsearch/java_*
 service elasticsearch restart
 ```
 
-#### Lost FSS mount 
+### Lost FSS mount 
 
 May notice this when running snapshots, and some shards fail with error:
 
@@ -26,3 +26,6 @@ To remount, login to the node with the lost mount and remount (note the address 
 ```
 sudo mount 192.168.0.99:/myfsspaths/fs1/path1/ /mnt/myfsspaths/fs1/path1/
 ```
+### Shards not assigning
+
+`curl -XGET 192.168.0.18:9200/_cluster/allocation/explain?pretty`
