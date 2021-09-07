@@ -29,3 +29,36 @@ sudo mount 192.168.0.99:/myfsspaths/fs1/path1/ /mnt/myfsspaths/fs1/path1/
 ### Shards not assigning
 
 `curl -XGET 192.168.0.18:9200/_cluster/allocation/explain?pretty`
+
+### Unbalanced nodes
+
+Not sure about this one. Sometimes nodes are unbalances which can cause issues with some nodes hitting disk watermark early. 
+
+Can check cluster settings:
+
+```
+curl -XGET "http://192.168.0.18:9200/_cluster/settings?pretty"
+{
+  "persistent" : {
+    "cluster" : {
+      "routing" : {
+        "rebalance" : {
+          "enable" : "all"
+        }
+      }
+    },
+    "xpack" : {
+      "monitoring" : {
+        "collection" : {
+          "enabled" : "true"
+        }
+      }
+    }
+  },
+  "transient" : { }
+}
+```
+
+If rebalance not enabled, can add it:
+
+`curl -XPUT "192.168.0.18:9200/_cluster/settings"  -H 'Content-Type: application/json' -d '{"persistent" : {"cluster.routing.rebalance.enable" : "all" }}'`
