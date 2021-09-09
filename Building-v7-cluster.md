@@ -32,6 +32,10 @@ cluster.initial_master_nodes:
   - esmasternodev39
 ```
 
+### Edit kibana.yml
+
+Replace `elasticsearch.url` with `elasticsearch.host`
+
 ### Register snapshot
 
 ```
