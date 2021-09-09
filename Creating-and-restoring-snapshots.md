@@ -67,8 +67,9 @@ for i in {1..40}; do echo $i; curl -XPOST '192.168.0.18:9200/_snapshot/igd/'eqtl
 curl -XDELETE '192.168.0.18:9200/_snapshot/igd/22-07-21'
 ```
 
-### Copy to object store
+### Copy/download from/to object store
 
 ```
 oci os object bulk-upload -bn bucket-20210722-1207 --src-dir /mnt/myfsspaths/fs1/path1/
+oci os object bulk-download -bn bucket-20210722-1207 -ns ieup4 --download-dir /mnt/myfsspaths/fs1/path1/
 ```
