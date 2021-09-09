@@ -1,0 +1,31 @@
+### Edit elasticsearch.yml
+
+Add:
+
+`node.roles: [ data, master ]`
+
+Remove:
+
+```
+node.master: true
+node.data: true
+node.ingest: true
+```
+
+### Set initial list of master nodes 
+
+Think this just needs to be done on one node
+
+```
+cluster.initial_master_nodes:
+  - esmasternodev30
+  - esmasternodev31
+  - esmasternodev32
+  - esmasternodev33
+  - esmasternodev34
+  - esmasternodev35
+  - esmasternodev36
+  - esmasternodev37
+  - esmasternodev38
+  - esmasternodev39
+```
