@@ -1,4 +1,4 @@
-### Edit elasticsearch.yml
+### Edit elasticsearch.yml
 
 Add:
 
