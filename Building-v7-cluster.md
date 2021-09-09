@@ -31,3 +31,15 @@ cluster.initial_master_nodes:
   - esmasternodev38
   - esmasternodev39
 ```
+
+### Register snapshot
+
+```
+curl -XPUT 'http://esmasternodev31:9200/_snapshot/igd' -H 'Content-Type: application/json' -d '{
+    "type": "fs",
+    "settings": {
+        "location": "/mnt/myfsspaths/fs1/path1/",
+        "compress": true
+    }
+}'
+```
