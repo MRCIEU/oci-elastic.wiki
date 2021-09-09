@@ -35,7 +35,7 @@ cluster.initial_master_nodes:
 ### Register snapshot
 
 ```
-curl -XPUT 'http://esmasternodev31:9200/_snapshot/igd' -H 'Content-Type: application/json' -d '{
+curl -XPUT 'http://192.168.0.19:9200/_snapshot/igd' -H 'Content-Type: application/json' -d '{
     "type": "fs",
     "settings": {
         "location": "/mnt/myfsspaths/fs1/path1/",
