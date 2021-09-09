@@ -14,6 +14,8 @@ node.ingest: true
 
 ### Set initial list of master nodes 
 
+https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-discovery-bootstrap-cluster.html#modules-discovery-bootstrap-cluster
+
 Think this just needs to be done on one node
 
 ```
