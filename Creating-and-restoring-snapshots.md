@@ -73,3 +73,5 @@ curl -XDELETE '192.168.0.18:9200/_snapshot/igd/22-07-21'
 oci os object bulk-upload -bn bucket-20210722-1207 --src-dir /mnt/myfsspaths/fs1/path1/
 oci os object bulk-download -bn bucket-20210722-1207 -ns ieup4 --download-dir /mnt/myfsspaths/fs1/path1/
 ```
+
+- note, `bulk_download` takes around ~24 hours per 10TB.
