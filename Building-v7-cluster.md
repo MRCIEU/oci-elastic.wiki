@@ -49,3 +49,8 @@ curl -XPUT 'http://192.168.0.19:9200/_snapshot/igd' -H 'Content-Type: applicatio
     }
 }'
 ```
+
+### Restore nodes
+
+Took 36 hours to copy over snapshots from object store
+Took >48 hours to restore snapshots including replicas
