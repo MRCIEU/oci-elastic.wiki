@@ -34,6 +34,13 @@ sudo mount 192.168.0.99:/myfsspaths/fs1/path1/ /mnt/myfsspaths/fs1/path1/
 
 Not sure about this one. Sometimes nodes are unbalances which can cause issues with some nodes hitting disk watermark early. 
 
+Check the node allocation and load:
+
+```
+curl -X GET "192.168.0.18:9200/_cat/allocation?v&s=node"
+curl -X GET "192.168.0.18:9200/_cat/nodes?v"
+```
+
 Can check cluster settings:
 
 ```
