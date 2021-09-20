@@ -69,3 +69,12 @@ curl -XGET "http://192.168.0.18:9200/_cluster/settings?pretty"
 If rebalance not enabled, can add it:
 
 `curl -XPUT "192.168.0.18:9200/_cluster/settings"  -H 'Content-Type: application/json' -d '{"persistent" : {"cluster.routing.rebalance.enable" : "all" }}'`
+
+### Nodes hitting watermark
+
+Default setting is 85% disk, if a node hits this it will no longer add data. 
+Can modify this - https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-cluster.html#disk-based-shard-allocation
+
+```
+curl -X PUT "192.168.0.18:9200/_cluster/settings" -H 'Content-Type: application/json' -d' {"transient": {"cluster.routing.allocation.disk.watermark.low": "90%"}}'
+```
