@@ -78,3 +78,9 @@ Can modify this - https://www.elastic.co/guide/en/elasticsearch/reference/curren
 ```
 curl -X PUT "192.168.0.18:9200/_cluster/settings" -H 'Content-Type: application/json' -d' {"transient": {"cluster.routing.allocation.disk.watermark.low": "90%"}}'
 ```
+
+Check the settings
+
+```
+curl -X GET "192.168.0.18:9200/_cluster/settings?pretty"
+```
