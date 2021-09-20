@@ -84,3 +84,9 @@ Check the settings
 ```
 curl -X GET "192.168.0.18:9200/_cluster/settings?pretty"
 ```
+
+#### Retry failed shard allocations
+
+```
+curl -XPOST '192.168.0.18:9200/_cluster/reroute?retry_failed&pretty'
+```
