@@ -5,6 +5,7 @@ Add:
 `node.roles: [ data, master ]`
 
 - not sure about `ingest`, was getting an error in the logs so added it to one node which seemed to help
+- think this is needed for kibana monitoring
 
 Remove:
 
