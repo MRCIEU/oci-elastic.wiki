@@ -45,6 +45,11 @@ curl -XGET '192.168.0.18:9200/_snapshot/igd/22-07-21?pretty'
 
 ### Restore 
 
+- note, if snapshots created in different environment, may need to change permissions before restoring
+
+```
+sudo chmod -R 755 *
+```
 
 single
 ```
