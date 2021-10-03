@@ -108,3 +108,9 @@ curl -X PUT "192.168.0.18:9200/logstash*/_settings?pretty" -H 'Content-Type: app
 }
 '
 ```
+
+Check cluster
+
+```
+curl -X GET "192.168.0.18:9200/_cluster/health?pretty"
+```
