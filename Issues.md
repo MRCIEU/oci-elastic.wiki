@@ -114,7 +114,7 @@ curl -X PUT "192.168.0.18:9200/logstash*/_settings?pretty" -H 'Content-Type: app
 Create new index
 
 ```
-curl -XPUT '192.168.0.18:9200/logstash-merge-2018?pretty' -H 'Content-Type: application/json' -d'
+curl -XPUT '192.168.0.18:9200/logstash-merge-2020?pretty' -H 'Content-Type: application/json' -d'
 {
     "settings" : {
         "index" : {
@@ -132,14 +132,22 @@ curl -XPOST '192.168.0.18:9200/_reindex?pretty' -H 'Content-Type: application/js
 {
     "conflicts": "proceed",
     "source": {
-        "index": "logstash-2018*"
+        "index": "logstash-6*2020*"
     },
     "dest": {
-        "index": "logstash-merge-2018",
+        "index": "logstash-merge-2020",
         "op_type": "create"
     }
 }
 '
+```
+
+Check all the shards are in the new index
+
+```
+curl -X GET "192.168.0.18:9200/logstash-6*2020*/_count?pretty"
+curl -X GET "192.168.0.18:9200/logstash-merge-2020/_count?pretty"
+
 ```
 
 ##### Shrink
