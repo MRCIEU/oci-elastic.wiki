@@ -93,7 +93,44 @@ curl -XPOST '192.168.0.18:9200/_cluster/reroute?retry_failed&pretty'
 
 ### Too many shards
 
-Can shrink indexes by creating new index and resharding
+Can shrink indexes by creating new index and resharding - https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-shrink-index.html
+
+Or, can create new index and merge multiple smaller indexes into this
+
+##### Merge
+
+Create new index
+
+```
+curl -XPUT '192.168.0.18:9200/logstash-merge-2018?pretty' -H 'Content-Type: application/json' -d'
+{
+    "settings" : {
+        "index" : {
+            "number_of_shards" : 5
+        }
+    }
+}
+'
+```
+
+Merge indexes into this
+
+```
+curl -XPOST '192.168.0.18:9200/_reindex?pretty' -H 'Content-Type: application/json' -d'
+{
+    "conflicts": "proceed",
+    "source": {
+        "index": "logstash-2018*"
+    },
+    "dest": {
+        "index": "logstash-merge-2018",
+        "op_type": "create"
+    }
+}
+'
+```
+
+##### Shrink
 
 First, remove replicas, move all shards to same node, and make read only
 
@@ -114,3 +151,4 @@ Check cluster
 ```
 curl -X GET "192.168.0.18:9200/_cluster/health?pretty"
 ```
+
