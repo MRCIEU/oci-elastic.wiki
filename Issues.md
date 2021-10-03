@@ -90,3 +90,21 @@ curl -X GET "192.168.0.18:9200/_cluster/settings?pretty"
 ```
 curl -XPOST '192.168.0.18:9200/_cluster/reroute?retry_failed&pretty'
 ```
+
+### Too many shards
+
+Can shrink indexes by creating new index and resharding
+
+First, remove replicas, move all shards to same node, and make read only
+
+```
+curl -X PUT "192.168.0.18:9200/logstash*/_settings?pretty" -H 'Content-Type: application/json' -d'
+{
+  "settings": {
+    "index.number_of_replicas": 0,
+    "index.routing.allocation.require._name": "esmasternode0.privad1.ociesvcn.oraclevcn.com",
+    "index.blocks.write": true
+  }
+}
+'
+```
