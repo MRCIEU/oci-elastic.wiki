@@ -147,7 +147,12 @@ Check all the shards are in the new index
 ```
 curl -X GET "192.168.0.18:9200/logstash-6*2020*/_count?pretty"
 curl -X GET "192.168.0.18:9200/logstash-merge-2020/_count?pretty"
+```
 
+Delete the old indexes
+
+```
+curl -X DELETE "192.168.0.18:9200/logstash-6*2020*"
 ```
 
 ##### Shrink
