@@ -99,6 +99,18 @@ Or, can create new index and merge multiple smaller indexes into this
 
 ##### Merge
 
+Drop replicas
+
+```
+curl -X PUT "192.168.0.18:9200/logstash*/_settings?pretty" -H 'Content-Type: application/json' -d'
+{
+  "settings": {
+    "index.number_of_replicas": 0
+  }
+}
+'
+```
+
 Create new index
 
 ```
