@@ -178,3 +178,19 @@ curl -X GET "192.168.0.18:9200/_cluster/health?pretty"
 ```
 
 Would then need to loop through each index and shrink.
+
+### Result window is too large
+
+Message
+
+```
+werkzeug.exceptions.ServiceUnavailable: 503 Service Unavailable: RequestError(400, 'search_phase_execution_exception', 'Result window is too large, from + size must be less than or equal to: [10000] but was [100000]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [index.max_result_window] index level setting.'
+```
+
+By default the `max_result_window` value is set to 10k. We allow search results up to 100k, so this error message may refer to an index that hasn't been updated. 
+
+To do this:
+
+```
+curl -XPUT "http://192.168.0.18:9200/index_name/_settings" -H 'Content-Type: application/json' -d '{ "index" : { "max_result_window" : 100000 } }'
+```
