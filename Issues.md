@@ -194,3 +194,9 @@ To do this:
 ```
 curl -XPUT "http://192.168.0.18:9200/index_name/_settings" -H 'Content-Type: application/json' -d '{ "index" : { "max_result_window" : 100000 } }'
 ```
+
+Check the new index settings
+
+```
+curl -X GET "192.168.0.18:9200/index_name?pretty"
+```
